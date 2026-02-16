@@ -6,7 +6,7 @@ function M.load(mode, accent)
   end
 
   vim.o.background = mode
-  vim.o.termguicolors = true
+  vim.o.termguicolors = false
 
   local name = "monochromator-" .. mode
   if accent and accent ~= "default" then
@@ -22,8 +22,6 @@ function M.load(mode, accent)
   for group, opts in pairs(highlights) do
     vim.api.nvim_set_hl(0, group, opts)
   end
-
-  require("monochromator.terminal").set(palette)
 end
 
 return M
