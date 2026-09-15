@@ -32,7 +32,13 @@ local light = {
   fg1 = "NONE",
   fg2 = 8,
   fg3 = 8,
-  gray = 7,
+  -- 8, not 7. In a light terminal palette ANSI 7 ("white") is conventionally a
+  -- pale grey -- it is what apps use for text drawn ON a coloured background --
+  -- so comments set to 7 wash out against a light terminal background. 8
+  -- ("bright black") is the mid grey in a light palette and is what reads here.
+  -- Dark is unaffected: there gray = 15, the brightest tone, for the same
+  -- reason inverted.
+  gray = 8,
   error = 1,
   warn = 3,
   info = 4,
